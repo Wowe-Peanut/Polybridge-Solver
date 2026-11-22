@@ -1,0 +1,8 @@
+
+**LINEAR ELASTICITY ASSUMPTIONS WRITEUP FROM NOTES**
+![alt text](image.png)
+
+
+
+
+

@@ -1,18 +1,3 @@
-RANDOM IDEAS:
-- For roads my idea was to simply lock in a line of density that SIMP wasn't allowed to change during optimization, but that doesn't quite fix the problem of any edges that it generates being placed willy nilly along the road. Maybe you could wrap the road in a **super thin layer of 0 (or near zero) density** that it isn't allowed change **EXCEPT NEAR WHERE THE NODES ARE**. My thinking is that this might prevent the edges from connecting there at all.
-    - **Alternatively, just edit the mesh to no longer have connectivity between the fixed density region at the surrounding region.**
-    - Not sure which would be better. The zero density method might still place material right up to the thin nearly-0 layer because perhaps that is just artificially extending the length of the spring and so even though the density is zero, as soon as compliance stretches it past the width of the nonzero field it would start to bend still (because they're still connected) and so could still technically support it there.
-    - **So I think deleting the connections there would be better,** same with the obstacle method, setting the density to zero means it might still rely on them being connected even with E=0
-      - **And for the obstacles it might be better to add another constraint that prevents the boundary of the cutout from entering into that region.** It would be an inequality constraint, but perhaps soft constraints could be used. But I feel like unless you're cutting it real close to the obstacles path, just minimizing compliance will do the trick
-  
-- On the topic of soft constraints, it does minimize total compliance in some sense but I also need to not have the compliance be over the material limit for any of the individual elements.
-
-
-
-
-
-
-Major Parts:
 
 1. Theory
    1. Assumptions being made
