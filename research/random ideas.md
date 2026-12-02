@@ -1,3 +1,22 @@
+I wonder if minimizing stress of elements would be better than minimizing compliance. I'm sure compliance is a decent metric for the overall stress of the system because of the essential boundary conditions but if you edges moves by the same amount the stress between them would be zero but the compliance would 
+be high so the solver wouldn't like that solution.
+
+There seems to be methods to deal with this but you need to be careful with low density elements creating super high stress areas so they use a relaxation algorithm that prevents the stresses from blowing up. Otherwise the optimization would be super opposed to removing material, even if it doesn't provide much structural integrity because lowering density to near zero creates super high stress... I think. But I also don't know if Polybridge actually considers stress directly. For simplicity I think it will give a good enough metric... but there is also this good paper giving a complicated way of doing it in 3d that even has a optimization constraints of max stress of each element. https://www.ijsmdo.org/articles/smdo/pdf/2019/01/smdo180018.pdf
+
+It minimizes the weight of the structure while still having element stress under the limit of it's material. But for simplicity I'm going to push that to future works. Now it's got me thinking about the problems with different materials. On the Polybridge wiki they only listed under what min force each material will snap under, not the actual stiffness values of each material... as it turns out Polybridge 1 (although 2 does it the 'right' way) uses infinitely stiff elements + joint solvers and just snaps elements based axial forces applied to those joints. I still need to use FEM to simulate this tho since it's a fucking FEM class... but I really don't feel like buying PB2 right now (maybe in future works). I think it will give a good enough estimate tho. Maybe I can calculate an estimated stiffness value for each material give some fixed tiny displacement that causes those max forces and density values interpolate between air, wood, metal (road is fixed and not considered in optimization) and then use SIMP to calculate the variable young moduluses.
+
+
+
+
+Also it turns out you can't have wood and metal connecting the same two nodes so I'll have to make it so that edges shorter than wood max length can be multi
+material and we'll have to interpolate the densities.
+
+As it stands, there is no gaurantee the model will prevent objects from breaking but we can maybe add an additional term to the objective function that penalizes strain / forces over the limit. Q: why not just use that as the only objective function... the paper has an interesting idea, minimizing volume while under stress constraints. Here's we aren't really trying to minimize compliance like in HW3, we are trying to minimize cost (a simple function, I think, of density) while under the constraints of compliance. We don't really have a max material limit (instead b/c we are minimizing cost it should just hopefully be under budget, but that is a concern...)
+
+WILL NEED TO CHANGE ABSTRACT IF WE CHANGE THIS SCHEMA! IT SAYS WEIGHT TO STRENGTH RATIO!!!
+
+
+
 RANDOM IDEAS:
 - For roads my idea was to simply lock in a line of density that SIMP wasn't allowed to change during optimization, but that doesn't quite fix the problem of any edges that it generates being placed willy nilly along the road. Maybe you could wrap the road in a **super thin layer of 0 (or near zero) density** that it isn't allowed change **EXCEPT NEAR WHERE THE NODES ARE**. My thinking is that this might prevent the edges from connecting there at all.
     - **Alternatively, just edit the mesh to no longer have connectivity between the fixed density region at the surrounding region.**

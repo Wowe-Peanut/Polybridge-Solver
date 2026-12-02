@@ -14,9 +14,11 @@ Simple Polybridge levels are defined by four main factors: anchor points, obstac
 [PHOTO OF BRIDGE EDITOR SHOWING AND LABELING ALL OF THE FOUR MAIN FACTORS OUTLINED ABOVE, INCLUDE ONE WITH MULTIPLE VEHICLES
 GOING TO DIFFERENT POINTS]
 
+Of the four level factors, anchor points, obstacles, and vehicles are primarly FEM considerations: affecting boundary conditions, mesh shape, and applied forces respectively. Budget, on the other hand, is a SIMP consideration. You can imagine the SIMP method as first creating a large block of material that you then carve your ideal bridge from by removing the ‘least useful’ material. In this case, 'least useful' is the compliance of the model. 
 
 
-You can imagine the SIMP method as first creating a large block of material that you then carve your ideal bridge from by removing the ‘least useful’ material. As such, the initial block of material needs to be at least as large as the smallest possible bridge capable of crossing the river. If it were smaller, there is no bridge you could carve from it that would reach both ends. More formally, the domain must contain all fixed boundary points as well as provide ample space in any region where it might be reasonable to put more material.
+
+As such, the initial block of material needs to be at least as large as the smallest possible bridge capable of crossing the river. If it were smaller, there is no bridge you could carve from it that would reach both ends. More formally, the domain must contain all fixed boundary points as well as provide ample space in any region where it might be reasonable to put more material.
 
 
 
@@ -72,9 +74,12 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=1238663408
 
 ### Future Work
 
+Beyond polybridge (e.g. 'although it's been fitted to the Polybridge model, it has wider applications in...')
+
+Stress-based optimization and enforcing all stresses be under yield strength
 Ropes and cables
 Multiple phase bridges (joints and hydrolics)
 Dynamic SIMP to allow for more accurate time dependent forces
 Polybridge 2 and 3
-Beyond polybridge
+
 Continuum materials
