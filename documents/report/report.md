@@ -5,7 +5,7 @@ Polybridge is a physics-based puzzle game made by Dry Cactus Games where you are
 
 ### Introduction
 
-In Polybridge, you connect a variety of materials such as road, wood, and metal together in a nodes and edges fashion. The edges represent axial beams of material with specific preset properties and the nodes represent connection points between those edges. The game's physics are extremely simplified in order for the simulations to run in real time and to allow for unrealistic bridge designs (e.g. loop-de-loops). This leads to some [oddities](https://steamcommunity.com/app/367450/discussions/0/483366528923135119/?l=hungarian) in the engine that will need to be taken into consideration when designing the SIMP solver. Most important is that the beams are simulated as 1D axial elements that experience to shear or bending stress and that they shatter instantaneously apon reaching their maximum stress. The specifics of these oddities will be addressed in more detail in the later sections.
+In Polybridge, you connect a variety of materials such as road, wood, and metal together in a nodes and edges fashion. The edges represent axial beams of material with specific preset properties and the nodes represent pin connection points between those edges that allow for free rotation. That is, all bridges in Polybridge are trusses. The game's physics are extremely simplified in order for the simulations to run in real time and to allow for unrealistic bridge designs (e.g. loop-de-loops). This leads to some [oddities](https://steamcommunity.com/app/367450/discussions/0/483366528923135119/?l=hungarian) in the engine that will need to be taken into consideration when designing the SIMP solver. Most important is that the beams are simulated as 1D axial elements that experience to shear or bending stress and that they shatter instantaneously apon reaching their maximum stress. The specifics of these oddities will be addressed in more detail in the later sections.
 
 [2 PHOTOS OF SAME POLYBRIDGE LEVEL WITH CAR DRIVING OVER, ONE BRIDGE IS HELD UP, ONE BRIDGE HAS BROKEN AND THE CAR IS FALLING INTO THE RIVER TO SHOW A SUCCESSFUL AND A FAILING LEVEL.]
 
@@ -14,9 +14,9 @@ Simple Polybridge levels are defined by four main factors: anchor points, obstac
 [PHOTO OF BRIDGE EDITOR SHOWING AND LABELING ALL OF THE FOUR MAIN FACTORS OUTLINED ABOVE, INCLUDE ONE WITH MULTIPLE VEHICLES
 GOING TO DIFFERENT POINTS]
 
-Of the four level factors, anchor points, obstacles, and vehicles are primarly FEM considerations: affecting boundary conditions, mesh shape, and applied forces respectively. Budget, on the other hand, is a SIMP consideration. You can imagine the SIMP method as first creating a large block of material that you then carve your ideal bridge from by removing the ‘least useful’ material. In this case, 'least useful' is the compliance of the model. 
+Of the four level factors, anchor points, obstacles, and vehicles are primarly FEM considerations: affecting boundary conditions, mesh shape, and applied forces respectively. Budget, on the other hand, is a SIMP consideration. You can imagine the SIMP method as first creating a large block of material that you then carve your ideal bridge from by removing the ‘least useful’ material. 
 
-
+In this case, 'least useful' is the compliance of the model. 
 
 As such, the initial block of material needs to be at least as large as the smallest possible bridge capable of crossing the river. If it were smaller, there is no bridge you could carve from it that would reach both ends. More formally, the domain must contain all fixed boundary points as well as provide ample space in any region where it might be reasonable to put more material.
 
