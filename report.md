@@ -38,7 +38,7 @@ As such, the initial block of material needs to be at least as large as the smal
 _______
 For example, in this example polybridge level below, you are trying to build a bridge to support the bus labeled ‘A’ on the left to the flat labeled ‘A’ on the right. The four red nodes at either end of the river on the stone in the middle of the river are fixed boundary points from which you must build your bridge. Polybridge uses meters as its standard units and each grid cell in the background is a single meter. The green lines indicate how far apart the fixed nodes are and as such the domain, the red box, must contain all four red points as well as provide room on the top to possibly build triangle supports above the road as seen in this example bridge.
 
-![alt text](image.png)
+![alt text](<figures/example PB level.png>)
 
 https://steamcommunity.com/sharedfiles/filedetails/?id=1238663408
 
