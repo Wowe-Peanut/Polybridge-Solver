@@ -1,32 +1,27 @@
 -  TB Chpt 9 proper readthrough
 
--  Formulate the optimizaiton problem
+-  Formulate the optimization problem
 	Read through: https://www.ijsmdo.org/articles/smdo/pdf/2019/01/smdo180018.pdf (or find the 2D versions they're refering to)
 
 -  Calculate and finalize PB material coefficients
 
--  Download PB 2
+<!-- -  Download PB 2 -->
 	
--  UI:
-	Setup editor https://github.com/Conqu3red/PolyEditor
-	and maybe https://github.com/hollowstrawberry/PolyConverter 
-	MAKE SURE TO CITE
-
-	- Make sure editor (pygame based) can draw everything it needs to
+-  UI:	
+	<!-- Setup https://github.com/hollowstrawberry/PolyConverter  -->
+	<!-- - Setup file converters and parsers -->
+	<!-- - Basic UI to draw level features (need custom one if I want to overlay the SIMP density mesh over it) -->
 	- Add ability to draw SIMP density mesh over top of it
 
-
 -  Quad Mesh Construction:
-	- Figure out how PolyEditor represents bridges and layouts internally (see layout_objects.py) 
-	- Have user manually enter in road placements using the UI
-
+	<!-- - Figure out how PolyEditor represents bridges and layouts internally (see layout_objects.py)  -->
+	- Manually specify enter in road placements (maybe UI if you have time)
 	- Load fixed points, vehicle information, obstacle locations, initial road placements
-
 	- Calculate vehicle force snapshots 
 	- Construct quad mesh object 
 
 
--  FEM Solver
+-  FEM Solver (use the PEniCSx library)
 	-  Input: density field	
 	-  Formulate stiffness matrix (the default element stiffness should be saved and reused for each element both here and in sensitivity analysis)
 	-  Body force vector (self weight )

@@ -176,7 +176,7 @@ Things to make decisions on:
     - Multiple materials will be a **bonus challenge in the descrete step**
 
 - Language and framework
-    - Python, pygame, taichi (familiarity)
+    - Python, pygame, taichi (familiarity), FEniCS
 
 - MMA or OC
       Simplicity lmao
