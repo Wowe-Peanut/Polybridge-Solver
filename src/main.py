@@ -17,22 +17,22 @@ from plots import save_density_image, save_density_snapshots, save_simp_history_
 # Parameters
 ###################################
 
-LEVEL 	= "asym_dip.layout.json"
-RESULTS_DIR = Path(__file__).resolve().parent / "../results/asym/v1"
+LEVEL 	= "level1_road_only.layout.json"
+RESULTS_DIR = Path(__file__).resolve().parent / "../results/level1/convergence_v5"
 
-RUN_TOPOP = True
-RUN_FEM_CONVERGENCE_STUDY = False
+RUN_TOPOP = False
+RUN_FEM_CONVERGENCE_STUDY = True
 
 
 # Mesh 
-PLANE_ELEM_SIZE_M 		= 0.05
+PLANE_ELEM_SIZE_M 		= 0.125
 # TRUSS_GRID_SIZE_M		= 0.25
 
-VALID_REGION_MARGINS_M 	= (0, 0, 0, 0)	 	# Right/Left/Up/Down, how far to expand anchor node bounding box in meters
+VALID_REGION_MARGINS_M 	= (0, 0, 2, 1)	 	# Right/Left/Up/Down, how far to expand anchor node bounding box in meters
 ROAD_THICKNESS_M		= 0.25				# Road quads are this deep below the road line (rounded to whole elements)
 
-ANCHOR_FIXED_RADIUS_M	= 0.01				# Wood nodes within this square radius of an anchor are fixed
-JOINT_TIE_RADIUS_M		= 0.01				# Road is welded to the wood grid within this distance (x) of each road joint
+ANCHOR_FIXED_RADIUS_M	= 0.125			# Wood nodes within this square radius of an anchor are fixed
+JOINT_TIE_RADIUS_M		= 0.125			# Road is welded to the wood grid within this distance (x) of each road joint
 
 
 
@@ -42,10 +42,10 @@ MIN_LENGTH_M  		= 0.25		# Wasn't able to place them any closer in the editor
 CROSS_SEC_AREA_M2 	= 1	
 POISSON_RATIO		= 1/3		# Effective value for a pin joint truss modeled under 2D plane-stress is 1/3
 
-WOOD_STRENGTH_N 	= 2000	
+WOOD_STRENGTH_N 	= 800	
 WOOD_MAX_LEN_M 		= 2.02		
 WOOD_E0 			= WOOD_STRENGTH_N / (CROSS_SEC_AREA_M2 * MAX_STRAIN)
-WOOD_DENSITY_KG_PER_M2	= .25		# 2kg at max length over 2.02m, A = 1
+WOOD_DENSITY_KG_PER_M2	= 1		# 2kg at max length over 2.02m, A = 1
 
 ROAD_STRENGTH_N 	= 900		# From PB Wiki
 ROAD_MAX_LEN_M 		= 2.00		# From PB Wiki
@@ -57,7 +57,7 @@ print(f"\nMaterial Properties:\n\tWood E = {WOOD_E0} N/m^2, Road E = {ROAD_E0} N
 
 
 # Optimization
-MAX_STEPS_1 		= 60
+MAX_STEPS_1 		= 100
 PENALTY_FACTOR_1 	= 3
 PENALTY_CUTOFF_1 	= 0.2		# Which density does E switch from power penalty to linear
 MIN_DENSITY_1 		= 0.01	
@@ -67,9 +67,9 @@ OC_DAMPING_1		= 0.5
 OC_MAX_CHANGE_1		= 0.2
 MIN_DENSITY_CHANGE 	= 0.05		# Convergence criteria
 
-TARGET_VOLUME_FRACTION_1 = 0.25
+TARGET_VOLUME_FRACTION_1 = 0.20
 
-SNAPSHOT_EVERY_N_STEPS_1 = 3
+SNAPSHOT_EVERY_N_STEPS_1 = 10
 
 # Simulation
 GRAVITY = (0, -9.81)
@@ -80,7 +80,7 @@ VEHICLE_MASS_FALLBACK_KG = 50	# Used when the level file doesn't give the vehicl
 
 # Convergence study (h-refinement)
 CONVERGENCE_ELEM_SIZES_M	= (0.125, 0.0625, 0.03125, 0.015625)
-CONVERGENCE_DENSITY_SOURCE	= "stage1"	# "stage1", "uniform" or "random"
+CONVERGENCE_DENSITY_SOURCE	= "uniform"	# "stage1", "uniform" or "random"
 CONVERGENCE_UNIFORM_DENSITY	= 0.5
 CONVERGENCE_RANDOM_SEED		= 0
 CONVERGENCE_TOLERANCE		= 0.01		# Relative change between the two finest meshes

@@ -1,3 +1,31 @@
+<!-- - Simple Level 1 Bridge -->
+<!-- - Convergence Study on simple bridge -->
+<!-- - Validation & Verification -->
+
+	Verification - did you solve the equations correctly
+		FEM L2 error converges within 1%
+			Not at expected rate, tb mentions that this happens when the solution is not smooth
+			I'm guessing it's from the discontinuous material jumps between cells, more experimentation to be done
+
+		SIMP compliance converges
+		
+		FEM patch test:
+			Define linear displacement field: u(x, y) = Ax + By (make sure at least one point is fixed) so that the strains (derivatives of disp) are constant and therefore the stresses are constant because we have a constant material. Then calculate traction at boundaries and solve with your solver. The solver should recreate the constant field exactly.
+		
+		Element stiffness matrices are symmetric and have non-negative eigenvectors
+		Everything is in equilibrium (i.e. low residual ||Ku - f||)
+
+
+	Validation - are we solving the right equations
+		plugging back into Polybridge
+
+- Rough slide draft --> NO FORMATTING
+
+- Clean up, timing, practice, speaker notes
+
+- 
+
+
 <!-- -  TB Chpt 9 proper readthrough -->
 
 <!-- -  Formulate the optimization problem

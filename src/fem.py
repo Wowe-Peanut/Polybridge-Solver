@@ -34,6 +34,12 @@ def quad_element_stiffness(element_width_m, element_height_m, poisson_ratio, thi
 	return stiffness
 
 
+def quad_element_mass(element_size_m):
+	"""8x8 consistent mass of an axis-aligned 4-node quad with unit density, same node and dof order as the stiffness."""
+	node_pattern = np.array([[4, 2, 1, 2], [2, 4, 2, 1], [1, 2, 4, 2], [2, 1, 2, 4]])
+	return element_size_m ** 2 / 36 * np.kron(node_pattern, np.eye(2))
+
+
 class PlaneFemModel:
 	"""Wood cells (variable modulus and density) plus road cells (constant) on one PlaneMesh."""
 
@@ -45,6 +51,7 @@ class PlaneFemModel:
 		gravity_m_s2 = np.asarray(gravity_m_s2, dtype=float)
 
 		self.unit_stiffness = quad_element_stiffness(element_size_m, element_size_m, poisson_ratio)
+		self.unit_mass = quad_element_mass(element_size_m)
 
 		element_nodes = np.vstack([mesh.wood_element_nodes, mesh.road_element_nodes])
 		self.element_dofs = (2 * element_nodes[:, :, None] + np.arange(2)).reshape(-1, 8)
@@ -87,9 +94,17 @@ class PlaneFemModel:
 		return sparse.coo_matrix((values, (self._matrix_rows, self._matrix_cols)),
 								shape=(self.mesh.n_dofs, self.mesh.n_dofs)).tocsr()
 
+	def squared_l2_norm(self, fields):
+		"""Integral of |u|^2 over every wood and road element, summed over the columns of fields."""
+		fields = fields.reshape(len(fields), -1)
+		total = 0.0
+		for case in range(fields.shape[1]):
+			element_values = fields[self.element_dofs, case]
+			total += np.sum((element_values @ self.unit_mass) * element_values)
+		return total
+
 	def solve(self, wood_moduli, wood_density, vehicle_forces):
 		"""Returns (displacements, total_forces), both (n_dofs, n_cases)."""
-
 		stiffness = self.assemble_stiffness(wood_moduli)
 		static_forces = self.road_self_weight + self.wood_self_weight(wood_density)
 		total_forces = vehicle_forces + static_forces[:, None]

@@ -140,6 +140,7 @@ class PlaneMesh:
 	fixed_node_mask: np.ndarray		# (n_nodes,)
 	design_cell_mask: np.ndarray	# (cells_y, cells_x), False for cells fully inside an anchor support
 	anchor_positions_m: np.ndarray
+	road_node_id_by_key: dict		# global lattice (ix, iy) -> node id, for every road node
 
 	@property
 	def n_nodes(self):
@@ -304,4 +305,5 @@ def build_plane_mesh(road_chains, anchor_positions_m, valid_region, element_size
 		fixed_node_mask = fixed_node_mask,
 		design_cell_mask = design_cell_mask,
 		anchor_positions_m = np.asarray(anchor_positions_m),
+		road_node_id_by_key = node_id_by_key,
 	)

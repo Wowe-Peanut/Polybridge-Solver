@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from convergence import RESPONSE_LABELS
+from convergence import RESPONSE_LABELS, ERROR_LABELS
 
 
 def draw_density(axis, density, mesh, title=None):
@@ -61,42 +61,51 @@ def save_simp_history_plot(path, history):
 	plt.close(figure)
 
 
+REFERENCE_LINE_OFFSET = 0.5		# Slope reference is drawn at this fraction of the finest-mesh error
+
+
+def mesh_tick_labels(sizes_m, n_dofs):
+	labels = []
+	for size_m, dofs in zip(sizes_m, n_dofs):
+		exponent = np.log2(1 / size_m)
+		size_label = rf"$1/2^{{{int(round(exponent))}}}$" if np.isclose(exponent, round(exponent)) else f"{size_m:g}"
+		labels.append(f"{size_label}\n{dofs:,} dofs")
+	return labels
+
+
 def save_convergence_plot(path, result):
 	names = list(result.responses)
-	figure, axes = plt.subplots(2, len(names), figsize=(5 * len(names), 8), squeeze=False)
+	figure, axes = plt.subplots(2, len(names), figsize=(6 * len(names), 8), squeeze=False)
 	sizes_m = result.element_sizes_m
+	tick_labels = mesh_tick_labels(sizes_m, result.n_dofs)
 
 	for column, name in enumerate(names):
 		values = result.responses[name]
 		assessment = result.assessments[name]
-		scale = 1000 if name.endswith("_m") else 1
 		label = RESPONSE_LABELS[name]
 
 		axis = axes[0, column]
-		axis.semilogx(sizes_m, scale * values, "o-")
+		axis.semilogx(sizes_m, values, "o-")
 		if not np.isnan(assessment["extrapolated_value"]):
-			axis.axhline(scale * assessment["extrapolated_value"], linestyle="--", color="tab:red", label="Richardson limit")
+			axis.axhline(assessment["extrapolated_value"], linestyle="--", color="tab:red", label="Richardson limit")
 			axis.legend()
-		axis.set_xlabel("element size h [m]")
 		axis.set_ylabel(label)
-		axis.set_xticks(sizes_m, [f"{size:g}" for size in sizes_m])
-		axis.minorticks_off()
-		axis.invert_xaxis()
-		axis.grid(alpha=0.3, which="both")
 
 		axis = axes[1, column]
 		if not np.isnan(assessment["extrapolated_value"]):
-			errors = np.abs(values - assessment["extrapolated_value"]) / abs(assessment["extrapolated_value"])
-			axis.loglog(sizes_m, errors, "o-", label="relative error vs. extrapolated")
-			reference = errors[-1] * (sizes_m / sizes_m[-1]) ** assessment["observed_order"]
+			errors = assessment["errors"]
+			axis.loglog(sizes_m, errors, "o-", label="error vs. Richardson limit")
+			reference = REFERENCE_LINE_OFFSET * errors[-1] * (sizes_m / sizes_m[-1]) ** assessment["observed_order"]
 			axis.loglog(sizes_m, reference, "k--", label=f"slope {assessment['observed_order']:.2f}")
 			axis.legend()
-		axis.set_xlabel("element size h [m]")
-		axis.set_ylabel("relative error")
-		axis.set_xticks(sizes_m, [f"{size:g}" for size in sizes_m])
-		axis.minorticks_off()
-		axis.invert_xaxis()
-		axis.grid(alpha=0.3, which="both")
+		axis.set_ylabel(ERROR_LABELS[name])
+
+		for axis in axes[:, column]:
+			axis.set_xticks(sizes_m, tick_labels)
+			axis.minorticks_off()
+			axis.set_xlabel("element size h")
+			axis.invert_xaxis()
+			axis.grid(alpha=0.3, which="both")
 
 	figure.suptitle(f"h-refinement study ({result.density_source} density field)")
 	figure.tight_layout()
