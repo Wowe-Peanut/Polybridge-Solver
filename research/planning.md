@@ -161,12 +161,17 @@ Things to make decisions on:
 
       **Also talk about how the first pass is including shear forces because it will eventually be turns in a truss where although individual members don't encounter shear the bridge as an entirety pretty much simulates shear so for calculating a valid region to place those edges it seems reasonable**
 
-- SIMP    OR    BESO
-      **SIMP** since that has been my plan since the beginning **(and honestly I could probably try out both)**
+- SIMP    OR    BESO    OR RAMP
+      <!-- **SIMP** since that has been my plan since the beginning **(and honestly I could probably try out both)** -->
       Can add BESO to future works section
       Could be explained by that is what the inspiration paper I found uses it.  
       SIMP would also allow for implementing MMA later
       More convergence gaurantees being it's continuous
+
+      OR maybe use BESO for the discrete one since the first pass will just be generating a field of where to put 
+      nodes in the truss op step.
+
+      **Changing to RAMP since it allows for easier self weight**
 
 - Min compliance w/ vol/cost constraints    OR    Min cost/vol w/ stress constraint
     - We don't know what volume we'll need in order to have all elements be below their max stress 

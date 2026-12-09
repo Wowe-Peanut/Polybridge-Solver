@@ -30,7 +30,6 @@ def parse_level(path) -> Level:
         bridge_dict = raw.setdefault("m_Bridge", {})
         bridge_dict.setdefault("m_BridgeJoints", [])
         bridge_dict.setdefault("m_BridgeEdges", [])
-        # Same trick as editor.py: the bridge shares the level's anchor list
         bridge_dict["m_Anchors"] = raw["m_Anchors"]
 
         anchors = [Anchor(d) for d in raw["m_Anchors"]]
