@@ -75,6 +75,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=1238663408
 
 > Talk about the FERs videos that came out as I was working on this and how it changed the project
 
+> Talk about heavy AI usage
 
 ### Future Work
 

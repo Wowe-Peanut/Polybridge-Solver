@@ -1,5 +1,9 @@
 levels/
 levels
+results/
+results
+replays/
+replays
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
